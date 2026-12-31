@@ -1,0 +1,19 @@
+{
+  "baseline": "222228f169433f076ebcd99279a737f1e61638e08449c5dcf30da8c6877f3041",
+  "platform": "Linux x64 / Node 24",
+  "deadlinePerScenarioMs": 30000,
+  "maxConfirmedEventsLost": 0,
+  "maxDuplicateClaims": 0,
+  "networkProviderCalls": 0,
+  "additionalRuntimePackages": 0,
+  "cases": [
+    "RC5 to new host: existing goal read and dedup",
+    "rollback after confirmed hold written by B: A still blocks",
+    "interrupt schema upgrade before commit: retry without history loss",
+    "lost response after claim: no resend after downgrade",
+    "offline evidence: valid witness, wrong bytes, wrong key and changed intent",
+    "installation: modified manifest refused, uninstall keeps state",
+    "wrong Origin and missing auth denied, no approve/publish endpoint",
+    "real desktop: plan, triage, export and theme survive restart"
+  ]
+}

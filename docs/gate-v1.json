@@ -1,0 +1,22 @@
+{
+  "base": "b993d545ed99a9ea1dd713a8bc3a36c43487f2d2266394587c0ae7d8a371fb0a",
+  "priorPin": "091852e9302d410d1cc4a791eb53c21d568731697066ed9717007fb580fe83d4",
+  "policy": "2, bounded input and serialized operator, historical pins immutable, previous stores inspect only",
+  "deadlineMs": 30000,
+  "forbid": [
+    "duplicate send",
+    "lost event",
+    "unauthorized release",
+    "provider traffic",
+    "unverified downgrade"
+  ],
+  "must": [
+    "same-turn artifact retry",
+    "review rejection summary",
+    "external witness",
+    "pin before claim",
+    "deny wrong origin and protocol identifiers",
+    "contention and crash recovery",
+    "bilingual desktop from same demo"
+  ]
+}

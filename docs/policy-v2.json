@@ -1,0 +1,12 @@
+{
+  "prior": "091852e9302d410d1cc4a791eb53c21d568731697066ed9717007fb580fe83d4",
+  "policy": 2,
+  "reason": "bounded stdin, registry writer transaction, language preference, canonical path and link checks",
+  "files": {
+    "agent.mjs": "c0e4cdaeba7d76c0eff3a98f612f03dcef95d3086413d34bf3a703bf35baf484",
+    "rules.mjs": "6a6b050a945d28d70fdb530d7072588250711c2f9356f186f80a4c15de2fb3d6",
+    "operate.mjs": "c306299568a48c79798ec36d126c762c51d3fcd52c2615d1365c61256ea3a13c",
+    "platform.mjs": "489a7be8eec3529b1c95fc3e5cc243aa857db7880b1dd20815b31679a06b52d0",
+    "windows-acl.ps1": "1b790365884b8986846e45c0a74d9827158594b8420e1c7ae7b1022863ee64db"
+  }
+}

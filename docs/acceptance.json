@@ -1,0 +1,12 @@
+{
+  "base": "d6ad21e7728ad6ed4bc7134ed626724697bc33f5fd0a866795025fe1d4384349",
+  "platform": "Linux x64 Node 24",
+  "veto": [
+    "no changes to RC6 policy files, receipt and migration",
+    "old ledger preserved after language write and host switch",
+    "en and zh each on graphite and silver, persistence, export, empty and denial",
+    "deny wrong target, request, turn, unknown status, digest, extra field, late replay and lost admission resend",
+    "no network provider, artifact execution or release",
+    "no private data or internal assets in public package"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "platform": "Linux x64 / Node 24",
+  "deadlinePerScenarioMs": 30000,
+  "maxConfirmedEventsLost": 0,
+  "maxDuplicateClaims": 0,
+  "networkProviderCalls": 0,
+  "additionalRuntimePackages": 0,
+  "cases": [
+    "Registry 0 to 1, policy v2 unchanged",
+    "Registry 1 to 0, new hold still blocks",
+    "interrupt schema upgrade before commit: retry without history loss",
+    "lost response after claim: no resend after downgrade",
+    "offline evidence: valid witness, wrong bytes, wrong key and changed intent",
+    "installation: modified manifest refused, uninstall keeps state",
+    "wrong Origin and missing auth denied, no approve/publish endpoint",
+    "Desktop fixture, register, hold, export and restart"
+  ]
+}

@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A9 DevStack｜A9 开发工具链</title><link rel="stylesheet" href="/ui.css"><script src="/console.js" defer></script></head>
+<body><div id="app">
+<nav id="nav"></nav><header id="header"></header>
+<main><div class="top"><h1 id="title">工程任务</h1><div class="flex"><button class="act" data-op="bind">登记项目</button><button class="act primary" data-op="plan">＋ 新任务</button><button aria-controls="detail" aria-expanded="true" id="toggle" class="iconbtn" data-op="toggle" aria-label="切换详情"></button></div></div>
+<p id="subtitle"></p><div id="notice" role="status" aria-live="polite">正在读取操作账本…</div>
+<div id="fontWarning" role="status"></div><section id="pipeline" aria-live="polite" class="panel"></section>
+<div class="top tabletop"><h2 id="group">任务列表</h2><div class="flex"><input id="search" type="search" placeholder="查找任务或目标" aria-label="查找任务或目标"><div id="segment" class="segment"></div></div></div>
+<div id="list"></div><footer><span id="total"></span><span>手动刷新 · 仅本机回环</span></footer></main>
+<aside><div class="top"><h3>交接与证据</h3><button class="iconbtn" id="close" data-op="close" aria-label="关闭详情"></button></div><div id="detail"></div></aside></div>
+<dialog id="modal" aria-labelledby="formTitle"><form id="editor" autocomplete="off"><div class="top"><h2 id="formTitle"></h2><button id="dismiss" data-op="dismiss" type="button" aria-label="关闭"></button></div><div id="inputs"></div><p class="warn" id="formError" role="alert"></p><div class="actions"><button class="act" data-op="dismiss" type="button">取消</button><button class="act primary" type="submit" id="submit">保存</button></div></form></dialog></body></html>

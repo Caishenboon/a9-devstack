@@ -1,0 +1,78 @@
+name: A9 DevStack checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.24.0'
+      - run: node ci.mjs
+      - run: node driver-test.mjs
+      - run: node safety-test.mjs
+      - run: node http-test.mjs
+      - run: node control-test.mjs
+      - run: node agent-test.mjs
+  chromium:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.24.0'
+      - name: Isolated test client and hosted Chrome
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pw" --ignore-scripts --no-fund --no-audit playwright-core@1.62.1
+          export NODE_PATH="$RUNNER_TEMP/pw/node_modules"
+          export CHROME_BIN="$(command -v google-chrome)"
+          test -x "$CHROME_BIN"
+          "$CHROME_BIN" --version
+          node browser-test.cjs en
+          node browser-test.cjs zh
+  windows-preflight:
+    runs-on: windows-2025
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.24.0'
+      - shell: powershell
+        run: |
+          $errorsFound = $null
+          [void][System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path windows-acl.ps1).Path,[ref]$null,[ref]$errorsFound)
+          if ($errorsFound.Count -gt 0) { throw 'Invalid script' }
+          node platform-test.mjs
+          if ($LASTEXITCODE) { throw 'Path gate failure' }
+          $principal = [Security.Principal.WindowsPrincipal]::new([Security.Principal.WindowsIdentity]::GetCurrent())
+          if ($principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
+            $result = cmd.exe /d /c "node doctor.mjs 2>&1" | Out-String
+            if ($LASTEXITCODE -ne 2 -or $result -notmatch 'ACL_BLOCKED:.*Standard user required') { throw 'Expected explicit elevated denial' }
+            Write-Host 'Only elevated refusal checked. No native endorsement.'
+            exit 0
+          }
+          node doctor.mjs
+          if ($LASTEXITCODE) { throw 'Profile preflight failed' }
+          $s = Join-Path $env:LOCALAPPDATA 'Workflow-Operator-rc5'
+          if (Test-Path $s) { throw 'Expected disposable profile' }
+          node operate.mjs init $s
+          if ($LASTEXITCODE) { throw 'Create failed' }
+          node upgrade.mjs up $s
+          if ($LASTEXITCODE) { throw 'Upgrade failed' }
+          node operate.mjs board $s
+          if ($LASTEXITCODE) { throw 'Read failed' }

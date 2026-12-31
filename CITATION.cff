@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Cite the exact A9 DevStack version used in your evaluation."
+title: "A9 DevStack"
+type: software
+version: "1.0.0"
+authors:
+  - family-names: Chen
+    given-names: Gyan
+keywords:
+  - agent orchestration
+  - software engineering
+  - evidence
+  - replaceability

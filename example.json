@@ -1,0 +1,1 @@
+{"request":"example-001","goal":"Return the earliest dependency batches as compact JSON with v=1 and layers, followed by LF. Include candidate commit, digest and byte count.","rule":{"kind":"layers/1","nodes":[["test",["build"]],["build",[]],["lint",[]]]},"gate":"OWNER_REQUIRED"}
